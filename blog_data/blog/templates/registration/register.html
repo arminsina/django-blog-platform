@@ -1,0 +1,21 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+
+{% block title %}ثبت نام{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/register.css' %}">
+
+<div class="auth-container">
+    <h1>ثبت نام کاربر جدید</h1>
+    <p>لطفا اطلاعات خواسته شده را وارد کنید</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="ثبت نام">
+    </form>
+</div>
+
+{% endblock %}

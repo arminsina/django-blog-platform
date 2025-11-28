@@ -1,0 +1,51 @@
+{% extends 'parent/base.html' %}
+{% load blog_tags %}
+{% load static %}
+
+{% block title %}وبلاگ من{% endblock %}
+
+{% block content %}
+
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+
+    <div class="page-container">
+
+        <div class="sidebar">
+
+            <div class="card">
+                <h3>آمار</h3>
+                <p>تعداد پست‌ها: {% total_posts %}</p>
+                <p>تعداد دیدگاه‌ها: {% total_comments %}</p>
+                <p>تاریخ آخرین پست: {% last_post_date %}</p>
+            </div>
+
+            <div class="card">
+                <h3>آخرین پست‌ها</h3>
+                {% latest_post 3 %}
+            </div>
+
+            <div class="card">
+                <h3>محبوب‌ترین پست‌ها</h3>
+                {% most_popular_posts 3 as pop_posts %}
+                {% for post in pop_posts %}
+                    <div class="post-item">
+                        <h4>
+                            <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+                        </h4>
+                        <p class="post-excerpt">
+                            {{ post.content|striptags|truncatewords:18 }}
+                        </p>
+                    </div>
+                {% empty %}
+                    <p class="empty-text">هنوز پستی ثبت نشده است</p>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+{% endblock %}
+
+

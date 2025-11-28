@@ -1,0 +1,44 @@
+{% load static %}
+<head>
+    <link rel="stylesheet" type="text/css" href="{% static 'css/header.css' %}">
+    <title>{% block title %}{% endblock %}</title>
+</head>
+
+<header class="site-header">
+    <div class="header-inner">
+
+        <div class="header-section header-left">
+            <form method="get" action="{% url 'blog:search' %}" class="search-form">
+                <input type="text" name="query" placeholder="جستجو در وبلاگ..." required>
+                <button type="submit">جستجو</button>
+            </form>
+        </div>
+
+        <div class="header-section header-right">
+            <a href="{% url 'blog:profile' %}" class="profile-link">پروفایل</a>
+
+            {% if request.user.is_authenticated %}
+                <span class="user-name">
+                    {{ request.user.first_name|default:request.user.username }}
+                </span>
+
+                <form action="{% url 'blog:logout' %}" method="post" class="logout-form">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline">خروج</button>
+                </form>
+
+                <nav class="header-nav">
+                    <a href="{% url 'blog:password-change' %}">تغییر رمز</a>
+                    <a href="{% url 'blog:edit-account' %}">ویرایش اطلاعات</a>
+                </nav>
+
+            {% else %}
+                <div class="auth-links">
+                    <a href="{% url 'blog:login' %}" class="btn btn-solid">ورود</a>
+                    <a href="{% url 'blog:register' %}" class="btn btn-outline">ثبت نام</a>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</header>

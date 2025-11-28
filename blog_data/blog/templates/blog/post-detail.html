@@ -1,0 +1,75 @@
+{% extends 'parent/base.html' %}
+{% load jformat %}
+{% load blog_tags %}
+{% load static %}
+
+{% block title %}Post Detail{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/post-detail.css' %}">
+
+<div class="post-detail-container">
+
+    <article class="post-card">
+
+        <header class="post-header">
+            <h1 class="post-title">{{ post.title }}</h1>
+            <p class="post-meta">
+                نویسنده: <span>{{ post.author }}</span>
+                <span class="divider">|</span>
+                تاریخ انتشار: {{ post.publish|jformat }}
+            </p>
+        </header>
+
+        <section class="post-body">
+            {{ post.content|markdown }}
+        </section>
+
+        <section class="post-images">
+            {% for image in post.images.all %}
+                <div class="image">
+                    <img src="{{ image.image_file.url }}" alt="{{ image.title }}">
+                </div>
+            {% empty %}
+                <p class="no-image">تصویری برای این پست ثبت نشده است.</p>
+            {% endfor %}
+        </section>
+
+        <section class="comments-section">
+            {% with comments.count as cm_count %}
+                <h2 class="comments-title">{{ cm_count }} دیدگاه</h2>
+            {% endwith %}
+
+            {% for cm in comments %}
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-author">{{ cm.name }}</span>
+                        <span class="comment-date">{{ cm.created }}</span>
+                    </div>
+                    <p class="comment-text">{{ cm.content|linebreaks }}</p>
+                </div>
+            {% empty %}
+                <p class="no-comments">هنوز دیدگاهی ثبت نشده است.</p>
+            {% endfor %}
+        </section>
+
+        <section class="comment-form-section">
+            <h2>ثبت دیدگاه</h2>
+            <small class="comment-note">آدرس ایمیل شما منتشر نخواهد شد.</small>
+
+            <form method="POST" action="{% url 'blog:post-comment' post.id %}" class="comment-form">
+                {% csrf_token %}
+                {{ form.as_div }}
+
+                <div class="form-actions">
+                    <button type="submit">ثبت دیدگاه</button>
+                </div>
+            </form>
+        </section>
+
+    </article>
+
+</div>
+
+{% endblock %}

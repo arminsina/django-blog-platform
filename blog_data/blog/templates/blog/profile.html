@@ -1,0 +1,49 @@
+{% extends 'parent/base.html' %}
+{% load static %}
+{% load jformat %}
+
+{% block title %}پروفایل{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="profile-container">
+
+    <div class="profile-header">
+        <a href="{% url 'blog:create-post' %}" class="create-post-btn">ایجاد پست جدید</a>
+    </div>
+
+    <table class="profile-table">
+        <thead>
+            <tr>
+                <th>ردیف</th>
+                <th>پست</th>
+                <th>مشاهده</th>
+                <th>ویرایش</th>
+                <th>حذف</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for post in posts %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ post.title }}</td>
+                    <td><a href="{{ post.get_absolute_url }}" class="view">مشاهده</a></td>
+                    <td><a href="{% url 'blog:edit-post' post.id %}" class="edit">ویرایش</a></td>
+                    <td><a href="{% url 'blog:delete-post' post.id %}" class="delete">حذف</a></td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="empty-msg">هیچ پستی یافت نشد.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="profile-job">{{ user.account.job }}</p>
+
+</div>
+
+{% endblock %}

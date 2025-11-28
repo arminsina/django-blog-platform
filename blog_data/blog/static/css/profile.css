@@ -1,0 +1,114 @@
+:root {
+    --dark: #3B0270;
+    --primary: #6F00FF;
+    --light: #E9B3FB;
+    --soft: #FFF1F1;
+    --white: #ffffff;
+    --text: #2f1842;
+}
+
+.profile-container {
+    direction: rtl;
+    padding: 30px 20px;
+}
+
+.create-post-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    background: linear-gradient(90deg, var(--primary), var(--dark));
+    color: var(--white);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.15s ease;
+}
+
+.create-post-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(59, 2, 112, 0.4);
+}
+
+.profile-table {
+    width: 100%;
+    margin-top: 20px;
+    border-collapse: collapse;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+.profile-table thead th {
+    background: var(--primary);
+    padding: 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+    border-bottom: 2px solid #eee;
+}
+
+
+.profile-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    color: var(--text);
+}
+
+.profile-table tbody tr:nth-child(even) {
+    background: #faf6ff;
+}
+
+.profile-table tbody tr:hover {
+    background: #f1e7ff;
+}
+
+.profile-table a {
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+
+.profile-table a.view {
+    background: var(--light);
+    color: var(--dark);
+}
+
+.profile-table a.view:hover {
+    opacity: 0.9;
+}
+
+.profile-table a.edit {
+    background: #ffb300;
+    color: #fff;
+}
+
+.profile-table a.edit:hover {
+    opacity: 0.9;
+}
+
+.profile-table a.delete {
+    background: #ff4e4e;
+}
+
+.profile-table a.delete:hover {
+    opacity: 0.9;
+}
+
+.empty-msg {
+    padding: 20px;
+    font-weight: bold;
+    color: #777;
+}
+
+.profile-job {
+    margin-top: 20px;
+    color: var(--dark);
+    font-weight: 600;
+    text-align: center;
+}

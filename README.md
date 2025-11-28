@@ -4,6 +4,12 @@ A complete Django-based blogging platform where users can register, create posts
 The frontend is built using HTML + CSS, and the project uses PostgreSQL as its database.
 
 ___________________________________________________________________________
+![Registration Page](screenshots/Registration.png)
+![Profile Page](screenshots/Prifile.png)
+![Login Page](screenshots/login.png)
+![Home Page](screenshots/Home.png)
+![Admin Panel](screenshots/admin.png)
+___________________________________________________________________________
 ✨ Main Features
 👤 User Authentication
 
